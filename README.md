@@ -1,19 +1,33 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Agent Chaos Lab
 
-# Run and deploy your AI Studio app
+Simulador interactivo 3D de ingeniería del caos y resiliencia para arquitecturas de agentes de IA en producción, construido con React, TypeScript, Three.js (`@react-three/fiber`) y Tailwind CSS.
 
-This contains everything you need to run your app locally.
-https://ai.studio/apps/26a381f2-4aa0-4368-b7f9-ec0de68fd954
+## Requisitos
 
-## Run Locally
+- Node.js 20+
+- `pnpm`
 
-**Prerequisites:**  Node.js
+## Desarrollo local
 
+```powershell
+pnpm install
+pnpm dev
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+La aplicación se levanta en `http://localhost:3000`.
+
+## Scripts útiles
+
+- `pnpm lint`: verifica tipos con `tsc --noEmit`.
+- `pnpm test`: ejecuta los tests unitarios de la simulación (`simulationEngine.test.ts`).
+- `pnpm build`: genera el build de producción en `dist/`.
+- `pnpm preview`: previsualiza el build de producción.
+
+## Grabar demo en video
+
+Con `pnpm dev` corriendo en `http://localhost:3000`:
+
+```powershell
+pnpm exec playwright install chromium
+node record-demo.mjs
+```
