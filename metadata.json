@@ -1,0 +1,6 @@
+{
+  "name": "Voxel AI Operations Studio",
+  "description": "Interactive 3D procedural voxel AI tech office showcasing multi-agent workflows across Reception, RAG Agent, Automation Engine, and Closing workstations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
