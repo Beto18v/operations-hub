@@ -41,8 +41,8 @@
 .glass-panel {
   background: linear-gradient(
     165deg,
-    rgba(19, 26, 42, 0.9) 0%,
-    rgba(11, 16, 28, 0.92) 100%
+    rgba(17, 23, 38, 0.96) 0%,
+    rgba(10, 15, 26, 0.97) 100%
   );
   border: 1px solid rgba(255, 255, 255, 0.11);
   box-shadow:
