@@ -58,7 +58,7 @@ export const HubPage: React.FC<HubPageProps> = ({ onNavigate }) => {
       />
 
       {/* Top Navigation */}
-      <header className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-4 flex items-center justify-between gap-4">
+      <header className="relative z-30 max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-4 flex items-center justify-between gap-4">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="w-8 h-8 rounded-lg bg-emerald-400/10 border border-emerald-400/30 flex items-center justify-center shrink-0">
             <Activity className="w-4 h-4 text-emerald-400" aria-hidden="true" />
