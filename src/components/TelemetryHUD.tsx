@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import {
   Activity,
+  ArrowLeft,
   ArrowUpRight,
   Camera,
   Flame,
@@ -12,6 +13,7 @@ import {
   Zap,
 } from 'lucide-react';
 import type { Locale, TranslationDictionary } from '../i18n/translations';
+import { trackEvent } from '../utils/analytics';
 import { LanguageSelector } from './LanguageSelector';
 import {
   CAMERA_PRESET_LIST,
@@ -36,6 +38,7 @@ interface TelemetryHUDProps {
   onToggleDefense: (key: DefenseKey) => void;
   onTriggerFullChaos: () => void;
   onResetOffice: () => void;
+  onBackToHub?: () => void;
 }
 
 const CHAOS_KEYS: ChaosKey[] = [
@@ -80,6 +83,7 @@ export const TelemetryHUD: React.FC<TelemetryHUDProps> = ({
   onToggleDefense,
   onTriggerFullChaos,
   onResetOffice,
+  onBackToHub,
 }) => {
   const logContainerRef = useRef<HTMLDivElement | null>(null);
   const { telemetry, health, chaos, defenses, logs } = hud;
@@ -118,8 +122,20 @@ export const TelemetryHUD: React.FC<TelemetryHUDProps> = ({
             panelOpen ? 'max-w-[calc(100vw-408px)]' : 'max-w-[calc(100vw-80px)]'
           }`}
         >
-          {/* Brand Wordmark */}
+          {/* Back to Hub & Brand Wordmark */}
           <div className="flex items-center gap-2 pr-3 border-r border-white/10 shrink-0">
+            {onBackToHub && (
+              <button
+                type="button"
+                onClick={onBackToHub}
+                aria-label={t.header.backToHubAria}
+                data-testid="back-to-hub-button"
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-medium text-slate-300 hover:text-white transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 mr-0.5"
+              >
+                <ArrowLeft className="w-3 h-3" aria-hidden="true" />
+                <span>{t.header.backToHub}</span>
+              </button>
+            )}
             <Activity
               className="w-4 h-4 shrink-0"
               style={{ color: healthHex }}
@@ -467,6 +483,12 @@ export const TelemetryHUD: React.FC<TelemetryHUDProps> = ({
               href="https://aienglab.vercel.app"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackEvent('outbound_ecosystem_click', {
+                  target: 'aienglab',
+                  source: 'chaos_hud',
+                })
+              }
               className="inline-flex items-center gap-1 text-slate-400 hover:text-sky-300 transition-colors whitespace-nowrap truncate focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 rounded"
             >
               <span>{t.funnelLinks.learnConcepts}</span>
@@ -479,6 +501,12 @@ export const TelemetryHUD: React.FC<TelemetryHUDProps> = ({
               href="https://nival.is-a.dev"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackEvent('outbound_ecosystem_click', {
+                  target: 'portfolio',
+                  source: 'chaos_hud',
+                })
+              }
               className="inline-flex items-center gap-1 text-slate-300 hover:text-emerald-300 font-medium transition-colors whitespace-nowrap truncate focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 rounded"
             >
               <span>{t.funnelLinks.productionAgents}</span>

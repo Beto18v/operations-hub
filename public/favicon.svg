@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <rect width="32" height="32" rx="8" fill="#0B101B" />
+  <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="7.25" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5" />
+  <path
+    d="M5 17h4.5l3-6.5 4.2 11 3.3-7 2.5 2.5H27"
+    stroke="url(#pulse)"
+    stroke-width="2.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="27" cy="17" r="2" fill="#34D399" />
+  <defs>
+    <linearGradient id="pulse" x1="5" y1="17" x2="27" y2="17" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38BDF8" />
+      <stop offset="1" stop-color="#34D399" />
+    </linearGradient>
+  </defs>
+</svg>

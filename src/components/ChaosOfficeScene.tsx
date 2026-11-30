@@ -36,18 +36,26 @@ interface ChaosOfficeSceneProps {
   t: TranslationDictionary;
 }
 
+let cachedSoftwareWebGL: boolean | null = null;
+
 function detectSoftwareWebGL(): boolean {
+  if (cachedSoftwareWebGL !== null) return cachedSoftwareWebGL;
   if (typeof document === 'undefined') return false;
   try {
     const canvas = document.createElement('canvas');
     const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
-    if (!gl) return true;
+    if (!gl) {
+      cachedSoftwareWebGL = true;
+      return true;
+    }
     const ext = gl.getExtension('WEBGL_debug_renderer_info');
     const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
     const gpu = String(gl.getParameter(param) ?? '');
     gl.getExtension('WEBGL_lose_context')?.loseContext();
-    return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+    cachedSoftwareWebGL = /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+    return cachedSoftwareWebGL;
   } catch {
+    cachedSoftwareWebGL = true;
     return true;
   }
 }
@@ -2019,12 +2027,17 @@ export const ChaosOfficeScene: React.FC<ChaosOfficeSceneProps> = ({
   const [contextLost, setContextLost] = useState(false);
   const [portalReady, setPortalReady] = useState(false);
   const portalRef = useRef<HTMLDivElement | null>(null);
+  const cleanupContextListenersRef = useRef<(() => void) | null>(null);
   const isSoftwareGl = useMemo(() => detectSoftwareWebGL(), []);
 
   useEffect(() => {
     if (portalRef.current) {
       setPortalReady(true);
     }
+    return () => {
+      cleanupContextListenersRef.current?.();
+      cleanupContextListenersRef.current = null;
+    };
   }, []);
 
   if (contextLost) {
@@ -2088,14 +2101,21 @@ export const ChaosOfficeScene: React.FC<ChaosOfficeSceneProps> = ({
           }}
           onCreated={({ gl }) => {
             gl.outputColorSpace = THREE.SRGBColorSpace;
+            cleanupContextListenersRef.current?.();
             const dom = gl.domElement;
-            dom.addEventListener('webglcontextlost', (event) => {
+            const handleContextLost = (event: Event) => {
               event.preventDefault();
               setContextLost(true);
-            });
-            dom.addEventListener('webglcontextrestored', () => {
+            };
+            const handleContextRestored = () => {
               setContextLost(false);
-            });
+            };
+            dom.addEventListener('webglcontextlost', handleContextLost);
+            dom.addEventListener('webglcontextrestored', handleContextRestored);
+            cleanupContextListenersRef.current = () => {
+              dom.removeEventListener('webglcontextlost', handleContextLost);
+              dom.removeEventListener('webglcontextrestored', handleContextRestored);
+            };
           }}
         >
           <color attach="background" args={['#0B101B']} />

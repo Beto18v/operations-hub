@@ -20,6 +20,8 @@ export interface TranslationDictionary {
   header: {
     brandTitle: string;
     brandSubtitle: string;
+    backToHub: string;
+    backToHubAria: string;
     metricsAria: string;
     uptime: string;
     tokensBurned: string;
@@ -107,6 +109,38 @@ export interface TranslationDictionary {
     productionAgents: string;
     navAria: string;
   };
+  hub: {
+    metaTitle: string;
+    metaDescription: string;
+    brandName: string;
+    brandTagline: string;
+    heroBadge: string;
+    heroTitleLead: string;
+    heroTitleAccent: string;
+    heroSubtitle: string;
+    launchPrimaryCta: string;
+    exploreTimelineCta: string;
+    timelineTitle: string;
+    timelineSubtitle: string;
+    statusLabels: {
+      live: string;
+      next: string;
+      upcoming: string;
+    };
+    openLabCta: string;
+    previewLabCta: string;
+    ecosystemCourseLabel: string;
+    ecosystemPortfolioLabel: string;
+    footerNote: string;
+  };
+  upcomingModal: {
+    closeAria: string;
+    simulatesTitle: string;
+    expectedSignalsTitle: string;
+    newsletterCta: string;
+    newsletterHint: string;
+    closeButton: string;
+  };
   logs: {
     tags: {
       system: string;
@@ -154,6 +188,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     header: {
       brandTitle: 'AGENT CHAOS LAB',
       brandSubtitle: 'Simulador 3D de Resiliencia para Agentes de IA',
+      backToHub: 'Hub',
+      backToHubAria: 'Volver al hub de simuladores',
       metricsAria: 'Telemetría del sistema en tiempo real',
       uptime: 'Uptime del Sistema',
       tokensBurned: 'Tokens Quemados',
@@ -295,6 +331,41 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       productionAgents: '¿Agentes listos para producción?',
       navAria: 'Recursos relacionados',
     },
+    hub: {
+      metaTitle: 'AI Engineering Operations Hub — Simuladores 3D de IA en Producción',
+      metaDescription:
+        'Suite interactiva de simuladores visuales 3D para ingeniería de agentes de IA en producción.',
+      brandName: 'AI OPERATIONS HUB',
+      brandTagline: 'Simuladores Visuales de IA en Producción',
+      heroBadge: 'Suite Interactiva 3D · Lab 01 en vivo',
+      heroTitleLead: 'Entrena tu criterio de ',
+      heroTitleAccent: 'IA en producción',
+      heroSubtitle:
+        'Visualiza en 3D cómo fallan los sistemas multi-agente bajo estrés real —picos de tráfico, bucles infinitos, alucinaciones y caídas de API— y activa defensas en vivo.',
+      launchPrimaryCta: 'Lanzar Simulación · Lab 01',
+      exploreTimelineCta: 'Ver hoja de ruta',
+      timelineTitle: 'Hoja de ruta de simuladores',
+      timelineSubtitle:
+        'Cada laboratorio aísla un patrón crítico de arquitectura para sistemas de IA resilientes.',
+      statusLabels: {
+        live: 'En vivo',
+        next: 'Siguiente',
+        upcoming: 'Próximamente',
+      },
+      openLabCta: 'Abrir simulador',
+      previewLabCta: 'Ver qué simulará',
+      ecosystemCourseLabel: 'Ruta teórica · AI Eng Lab',
+      ecosystemPortfolioLabel: 'Portafolio · Nival',
+      footerNote: 'Diseñado para visualizar sistemas de IA sin fricción.',
+    },
+    upcomingModal: {
+      closeAria: 'Cerrar vista previa del laboratorio',
+      simulatesTitle: 'Qué simulará este laboratorio',
+      expectedSignalsTitle: 'Señales y defensas clave',
+      newsletterCta: 'Recibir aviso en AI Eng Lab',
+      newsletterHint: 'Suscríbete en aienglab.vercel.app cuando publiquemos este módulo.',
+      closeButton: 'Cerrar',
+    },
     logs: {
       tags: {
         system: 'SISTEMA',
@@ -360,6 +431,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     header: {
       brandTitle: 'AGENT CHAOS LAB',
       brandSubtitle: 'Autonomous Office Resilience Simulator',
+      backToHub: 'Hub',
+      backToHubAria: 'Back to simulators hub',
       metricsAria: 'Live system telemetry',
       uptime: 'System Uptime',
       tokensBurned: 'Tokens Burned',
@@ -500,6 +573,41 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       learnConcepts: 'Learn the concepts',
       productionAgents: 'Need production-ready agents?',
       navAria: 'Related resources',
+    },
+    hub: {
+      metaTitle: 'AI Engineering Operations Hub — 3D Production AI Simulators',
+      metaDescription:
+        'Interactive suite of 3D visual simulators for production AI agent engineering.',
+      brandName: 'AI OPERATIONS HUB',
+      brandTagline: 'Production AI Visual Simulators',
+      heroBadge: 'Interactive 3D Suite · Lab 01 Live',
+      heroTitleLead: 'Master production ',
+      heroTitleAccent: 'AI systems',
+      heroSubtitle:
+        'Watch multi-agent architectures fail under real-world stress in 3D — traffic spikes, infinite loops, hallucinations, and API outages — while hot-swapping defenses live.',
+      launchPrimaryCta: 'Launch Simulation · Lab 01',
+      exploreTimelineCta: 'Explore roadmap',
+      timelineTitle: 'Simulator Roadmap',
+      timelineSubtitle:
+        'Each lab isolates a critical architectural pattern for resilient production AI systems.',
+      statusLabels: {
+        live: 'Live',
+        next: 'Next',
+        upcoming: 'Upcoming',
+      },
+      openLabCta: 'Open simulator',
+      previewLabCta: 'Preview scope',
+      ecosystemCourseLabel: 'Theory track · AI Eng Lab',
+      ecosystemPortfolioLabel: 'Portfolio · Nival',
+      footerNote: 'Built for frictionless AI systems visualization.',
+    },
+    upcomingModal: {
+      closeAria: 'Close lab preview',
+      simulatesTitle: 'What this lab will simulate',
+      expectedSignalsTitle: 'Key signals & defenses',
+      newsletterCta: 'Get notified on AI Eng Lab',
+      newsletterHint: 'Join the newsletter at aienglab.vercel.app for release updates.',
+      closeButton: 'Close',
     },
     logs: {
       tags: {
