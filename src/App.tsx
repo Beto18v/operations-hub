@@ -1,72 +1,34 @@
-import { useState } from 'react';
-import { ChaosOfficeScene } from './components/ChaosOfficeScene';
-import { TelemetryHUD } from './components/TelemetryHUD';
-import { useChaosSimulation } from './hooks/useChaosSimulation';
-import { useI18n } from './i18n/useI18n';
+import { Suspense } from 'react';
+import { getLabByRoute } from './data/labs';
+import { LAB_REGISTRY } from './labs/registry';
+import { HubPage } from './pages/HubPage';
+import { useAppRouter } from './router';
 
-export default function App() {
-  const [panelOpen, setPanelOpen] = useState(true);
-  const { locale, setLocale, t } = useI18n();
-  const {
-    simRef,
-    hud,
-    cameraPreset,
-    cameraRequestNonce,
-    selectCameraPreset,
-    toggleChaos,
-    toggleDefense,
-    triggerFullChaos,
-    resetOffice,
-    advanceSimulation,
-  } = useChaosSimulation(locale);
-
-  const activeChaosList = Object.entries(hud.chaos)
-    .filter(([, on]) => on)
-    .map(([k]) => k)
-    .join(',');
-
-  const activeDefenseList = Object.entries(hud.defenses)
-    .filter(([, on]) => on)
-    .map(([k]) => k)
-    .join(',');
-
+function LabLoadingFallback() {
   return (
-    <div
-      className="relative w-screen h-screen overflow-hidden bg-[#0B101B] text-slate-100"
-      data-locale={locale}
-      data-health={hud.health}
-      data-chaos-index={hud.telemetry.chaosIndex}
-      data-uptime={hud.telemetry.uptimePct.toFixed(1)}
-      data-tasks-completed={hud.telemetry.tasksCompleted}
-      data-active-chaos={activeChaosList || 'none'}
-      data-active-defenses={activeDefenseList || 'none'}
-      data-camera-preset={cameraPreset}
-    >
-      <main className="w-full h-full">
-        <ChaosOfficeScene
-          simRef={simRef}
-          hud={hud}
-          cameraPreset={cameraPreset}
-          cameraRequestNonce={cameraRequestNonce}
-          onAdvanceSimulation={advanceSimulation}
-          t={t}
-        />
-      </main>
-
-      <TelemetryHUD
-        hud={hud}
-        cameraPreset={cameraPreset}
-        panelOpen={panelOpen}
-        locale={locale}
-        t={t}
-        onChangeLocale={setLocale}
-        onTogglePanel={setPanelOpen}
-        onSelectCameraPreset={selectCameraPreset}
-        onToggleChaos={toggleChaos}
-        onToggleDefense={toggleDefense}
-        onTriggerFullChaos={triggerFullChaos}
-        onResetOffice={resetOffice}
-      />
+    <div className="w-screen h-screen bg-[#0B101B] text-slate-300 flex items-center justify-center">
+      <div className="flex items-center gap-3 text-sm font-mono-num">
+        <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+        <span>Loading 3D Simulator...</span>
+      </div>
     </div>
   );
+}
+
+export default function App() {
+  const { pathname, navigate } = useAppRouter();
+  const matchedLab = getLabByRoute(pathname);
+
+  if (matchedLab && matchedLab.status === 'live') {
+    const LabComponent = LAB_REGISTRY[matchedLab.id];
+    if (LabComponent) {
+      return (
+        <Suspense fallback={<LabLoadingFallback />}>
+          <LabComponent onNavigate={navigate} />
+        </Suspense>
+      );
+    }
+  }
+
+  return <HubPage onNavigate={navigate} />;
 }

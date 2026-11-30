@@ -1,6 +1,6 @@
 import { chromium } from 'playwright';
 
-const URL = 'http://localhost:3000';
+const URL = 'http://localhost:3000/chaos';
 
 (async () => {
   const browser = await chromium.launch({
